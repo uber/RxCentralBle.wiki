@@ -1,3 +1,5 @@
+Note that RxCentralBle is uninterested in permissions; though scanning for LE peripherals does require location permissions, that is outside the scope of problems the library seeks to solve.
+
 ```
 BluetoothDetector bluetoothDetector = new CoreBluetoothDetector(context);
 
