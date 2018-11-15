@@ -1,0 +1,24 @@
+```
+BluetoothDetector bluetoothDetector = new CoreBluetoothDetector(context);
+
+// Use the detector to detect when Bluetooth is disabled.
+bluetoothDetector
+   .enabled()
+   .filter(enabled -> !enabled)
+   .subscribe(
+       disabled -> {
+         // Tell the user to turn on Bluetooth.
+       }
+   );
+
+// Use the detector to detect if the user's device doesn't support Bluetooth.
+bluetoothDetector
+   .capability()
+   .filter(capability -> capability == BluetoothDetector.Capability.Unsupported)
+   .firstElement()
+   .subscribe(
+       unsupported ->{
+         // Tell the user they are unable to use your feature.
+       }
+   );
+```
