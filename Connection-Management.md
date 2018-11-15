@@ -2,8 +2,9 @@
 
 GattManager gattManager = new CoreGattManager();
 
-ConnectionManager connectionManager = new CoreConnectionManager(this, bluetoothDetector, 
-new CoreGattIO.Factory());
+ConnectionManager connectionManager = new CoreConnectionManager(this, 
+  bluetoothDetector, 
+  new CoreGattIO.Factory());
 
 ScanMatcher scanMatcher = new CustomScanMatcher();
 
