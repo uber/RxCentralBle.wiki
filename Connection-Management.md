@@ -1,8 +1,7 @@
 ```
-
+BluetoothDetector bluetoothDetector = new CoreBluetoothDetector(context);
 GattManager gattManager = new CoreGattManager();
-
-ConnectionManager connectionManager = new CoreConnectionManager(this, 
+ConnectionManager connectionManager = new CoreConnectionManager(context, 
   bluetoothDetector, 
   new CoreGattIO.Factory());
 
