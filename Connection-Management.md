@@ -1,16 +1,9 @@
 ```
-Scanner scanner;
-AdvertisingData.Factory factory = new CoreAdvertisingData.Factory();
-if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
-  scanner = new JellyBeanScanner(factory);
-} else {
-  scanner = new LollipopScanner(factory);
-}
 
 GattManager gattManager = new CoreGattManager();
 
-ConnectionManager connectionManager = new CoreConnectionManager(this, bluetoothDetector, scanner,
-        new CoreGattIO.Factory(), gattManager);
+ConnectionManager connectionManager = new CoreConnectionManager(this, bluetoothDetector, 
+new CoreGattIO.Factory());
 
 ScanMatcher scanMatcher = new CustomScanMatcher();
 
