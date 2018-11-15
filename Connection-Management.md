@@ -61,24 +61,12 @@ connectionManager
                           5000)
                   .executeWithResult(gattIO)
                   .flatMap(irrelevant -> Single.just(gattIO)))
-  .retryWhen(
-         errors ->
-             errors
-                 .flatMap(
-                   error -> {
-                     if (error instanceof ConnectionError) {
-                       return Observable.just(Irrelevant.INSTANCE);
-                     }
-  
-                     throw Exceptions.propagate(error);
-                   }
-               )
   .subscribe(
         gattIO -> {
           // Give your GattManager the latest connected GattIO.
           gattManager.setGattIO(gattIO);
         },
         error -> {
-          // Unexpected error.
+          // Connection lost.
         };
 ```
