@@ -7,13 +7,17 @@ GattIO gattIO;
 gattOperation
     .result()
     .subscribe(
-        t -> { },
+        t -> { 
+          // 
+        },
         error -> { }
     );
 
 gattOperation.execute(gattIO);
 
 ```
+
+Note that calling retry on a `result` stream has no effect.  `execute` must be called again.  GattManager handles this for you, but in special cases, you can use `executeWithResult` to produce a combined stream that may be retried.
 
 RxCentralBle provides a set of Core GattOperation implementations for the basic GATT functions to read, write, register for notifications, read RSSI, and request MTU.  
 
