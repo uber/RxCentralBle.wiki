@@ -8,7 +8,8 @@ gattOperation
     .result()
     .subscribe(
         t -> { },
-        error -> { });
+        error -> { }
+    );
 
 gattOperation.execute(gattIO);
 
