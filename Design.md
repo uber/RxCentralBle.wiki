@@ -13,11 +13,11 @@ There is a series of common procedures that any central device (i.e. mobile devi
 #### RxCentralBle boils this down to three logical objects:
 
   - BluetoothDetector
-    - _Bluetooth State Detection_
+    - Bluetooth State Detection
   - ConnectionManager
-    - _Scanning, Discovery, Connection Request, Connection Callbacks_
+    - Scanning, Discovery, Connection Request, Connection Callbacks
   - GattManager
-    - _GATT Operations, GATT Callbacks_
+    - GATT Operations, GATT Callbacks
 
 
 ### Reactive Contract
