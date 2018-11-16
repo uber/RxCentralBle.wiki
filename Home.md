@@ -6,6 +6,11 @@ Additionally, with the advent (or [one may argue](https://blog.cleancoder.com/un
 
 For those tired of writing eerily similar, yet subtly different code for every Bluetooth LE peripheral, RxCentralBle provides a standardized, simple paradigm for connecting to and communicating with peripherals from the central role in a completely reactive manner.
 
+## Reactive Contract
+RxCentralBle provides a fully reactive interface built using RxJava2.  Underneath this interface is a series of subjects that interact directly with Android's Bluetooth API and take imperative actions as observers subscribe to them and dispose of those subscriptions.
+
+Every action in RxCentralBle is triggered when you observe that action.  To cancel an ongoing or queued action, dispose of your subscription.  This is the core principal of RxCentralBle.  This allows you to construct complex Observable streams of actions, relying on the internal subscription mechanisms of RxJava as you switch, retry, and ultimately capture results of operations taken on your peripheral.
+
 ## Design
 ![RxCentralBle Design](https://s3.amazonaws.com/uber-static/firefly/RxCentralBle.png "RxCentralBle Design")
 
@@ -26,10 +31,3 @@ There is a series of common procedures that any central device (i.e. mobile devi
     - Scanning, Discovery, Connection Request, Connection Callbacks
   - GattManager
     - GATT Operations, GATT Callbacks
-
-
-## Reactive Contract
-RxCentralBle provides a fully reactive interface built using RxJava2.  Underneath this interface is a series of subjects that interact directly with Android's Bluetooth API and take imperative actions as observers subscribe to them and dispose of those subscriptions.
-
-Every action in RxCentralBle is triggered when you observe that action.  To cancel an ongoing or queued action, dispose of your subscription.  This is the core principal of RxCentralBle.  This allows you to construct complex Observable streams of actions, relying on the internal subscription mechanisms of RxJava as you switch, retry, and ultimately capture results of operations taken on your peripheral.
-
