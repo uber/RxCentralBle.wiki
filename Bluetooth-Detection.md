@@ -1,4 +1,4 @@
-RxCentralBle provides a Core implementation of the BluetoothDetector interface.  This core implementation uses the typical BroadcastReceiver paradigm to detect state changes to Bluetooth.
+RxCentralBle provides a `CoreBluetoothDetector` implementation of the `BluetoothDetector` interface.  This core implementation uses the typical `BroadcastReceiver` paradigm to detect state changes to Bluetooth.
 
 ```
 BluetoothDetector bluetoothDetector = new CoreBluetoothDetector(context);
