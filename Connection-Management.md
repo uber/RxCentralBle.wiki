@@ -25,6 +25,8 @@ connectionManager
           // Connection lost.
         };
 ```
+
+### Error Handling
 Connections can be retried.  If a recoverable connection error occurs, it will be thrown as a `ConnectionError` on the `connect()` stream.  The below logic will retry the connection after each `ConnectionError`.  The entire scanning, matching, and connection process will be repeated on each retried call to `connect()`.
 
 ```
@@ -53,6 +55,7 @@ connectionManager
         };
 ```
 
+### Peripheral "Prep"
 You can also perform a set of operations before injecting the GattIO into the GattManager.  For example, perhaps there is a requirement to register for notifications prior to running other operations on a peripheral:
 
 ```
