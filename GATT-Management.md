@@ -1,3 +1,5 @@
+After injecting the latest connected GattIO into your GattManager, you can then queue operations and the GattManager will ensure these are executed in a serial FIFO fashion.  The GattManager is thread sa
+
 ``` 
 Write write1;
 Write write2;
