@@ -1,6 +1,6 @@
 ## Motivation
 
-Over the last five years, since Android 4.3 introduced Bluetooth LE compatibility, the low level Android APIs have slowly, painfully evolved.  Over those five years, any Android engineer that regularly works with Bluetooth LE periperhals has re-implemented the same code over and over again - dealing with the implicit serial nature of BluetoothGatt, implementing two Bluetooth LE scanners (one each for JellyBean and one for Lollipop), implementing retry logic to handle Android's dreaded GATT errors (133 ring a bell?), the list goes on.
+Over the last five years, since Android 4.3 introduced Bluetooth LE compatibility, the low level Android APIs have slowly, painfully evolved.  Over those five years the same challenges persist - dealing with the implicit serial nature of BluetoothGatt, implementing two Bluetooth LE scanners (one each for JellyBean and one for Lollipop), implementing retry logic to handle Android's dreaded GATT errors (133 ring a bell?), the list goes on.
 
 Additionally, with the advent (or [one may argue](https://blog.cleancoder.com/uncle-bob/2015/08/06/LetTheMagicDie.html) re-introduction) of reactive programming, a whole host of new challenges arise to create a reactive bridge between Android's imperative Bluetooth APIs and a consumer app based on RxJava.
 
