@@ -1,3 +1,7 @@
+RxCentralBle provides a `CoreConnectionManager` implementation of the `ConnectionManager` interface.  The `CoreConnectionManager` respects Bluetooth state and handles all scanning and connection logic via the `connect()` method.  
+
+Upon a successful connection, the `connect()` method emits a new `GattIO` reference, which is the reactive bridge to the imperative `BluetoothGatt` and `BluetoothGattCallback` APIs.  Pass the latest `GattIO` into your `GattManager` to activate the `GattManager`.
+
 ```
 BluetoothDetector bluetoothDetector = new CoreBluetoothDetector(context);
 
@@ -9,6 +13,21 @@ ConnectionManager connectionManager = new CoreConnectionManager(context,
 
 ScanMatcher scanMatcher = new CustomScanMatcher();
 
+// Connect to a peripheral.
+connectionManager
+  .connect(scanMatcher, DEFAULT_SCAN_TIMEOUT, DEFAULT_CONNECTION_TIMEOUT)
+  .subscribe(
+        gattIO -> {
+          // Inject the latest connected GattIO into your GattManager..
+          gattManager.setGattIO(gattIO);
+        },
+        error -> {
+          // Connection lost.
+        };
+```
+Connections can be retried.  If a recoverable connection error occurs, it will be thrown as a `ConnectionError` on the `connect()` stream.  The below logic will retry the connection after each `ConnectionError`.  The entire scanning, matching, and connection process will be repeated on each retried call to `connect()`.
+
+```
 // Connect to a peripheral.  Retry each time a there is a ConnectionError, such as a disconnection.
 connectionManager
   .connect(scanMatcher, DEFAULT_SCAN_TIMEOUT, DEFAULT_CONNECTION_TIMEOUT)
