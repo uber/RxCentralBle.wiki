@@ -1,4 +1,4 @@
-Note that RxCentralBle is uninterested in permissions; though scanning for LE peripherals does require location permissions, that is outside the scope of problems the library seeks to solve.
+RxCentralBle provides a Core implementation of the BluetoothDetector interface.  This core implementation uses the typical BroadcastReceiver paradigm to detect state changes to Bluetooth.
 
 ```
 BluetoothDetector bluetoothDetector = new CoreBluetoothDetector(context);
@@ -33,3 +33,5 @@ Dispose of your subscriptions when you wish to stop detection.  This will shut d
 enabledDetection.dispose();
 capabilityDetection.dispose();
 ```
+
+Note that RxCentralBle is uninterested in permissions; though scanning for LE peripherals does require location permissions, that is outside the scope of problems the library seeks to solve.
