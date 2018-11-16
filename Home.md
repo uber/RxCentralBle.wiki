@@ -28,7 +28,7 @@ There is a series of common procedures that any central device (i.e. mobile devi
     - GATT Operations, GATT Callbacks
 
 
-### Reactive Contract
+## Reactive Contract
 RxCentralBle provides a fully reactive interface built using RxJava2.  Underneath this interface is a series of subjects that interact directly with Android's Bluetooth API and take imperative actions as observers subscribe to them and dispose of those subscriptions.
 
 Every action in RxCentralBle is triggered when you observe that action.  To cancel an ongoing or queued action, dispose of your subscription.  This is the core principal of RxCentralBle.  This allows you to construct complex Observable streams of actions, relying on the internal subscription mechanisms of RxJava as you switch, retry, and ultimately capture results of operations taken on your peripheral.
