@@ -1,11 +1,37 @@
-After injecting the latest connected GattIO into your GattManager, you can then queue operations and the GattManager will ensure these are executed in a serial FIFO fashion.  The GattManager is thread sa
+The GattManager provides a serial FIFO queue for performing Gatt operations.  Inject a connected GattIO into your GattManager, then queue operations and subscribe to execute:
+
+``` 
+GattManager gattManager;
+Write write;
+Disposable queued;
+
+// Queue a write operaiton.
+queued = gattManager
+  .queueOperation(write))
+  .subscribe(
+       irrelevant -> {
+         // Write was successful.
+       },
+       error -> {
+         // Write failed.
+       });
+```
+
+Dispose of your subscription to dequeue (i.e. cancel).  
+
+```       
+// Cancel the write operation if it hasn't begun execution.
+queued.dispose();
+```
+
+The GattManager is thread safe, so multiple consuming threads can queue operations and they will be reliably executed in the order they are subscribed.  Operations may be retried via `retry` operations on the queued `Observable`.
 
 ``` 
 Write write1;
 Write write2;
 Write write3;
 
-// Each time the GattManager reports that it is newly connected, write some data to the peripheral.
+// Each time the GattManager reports that it is connected, write some data to the peripheral.
 gattManager
   .connected()
   .distinctUntilChanged()
@@ -22,7 +48,7 @@ gattManager
          // All operations completed successfully.
        },
        error -> {
-         // No bueno, despite our retries the stream has failed.
+         // Despite our retries the stream has failed.
        });
 
 ```
