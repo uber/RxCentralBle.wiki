@@ -1,0 +1,1 @@
+Almost exclusively, every action in RxCentralBle is triggered when you Observe that action.  This is the core principal of RxCentralBle.  This allows you to construct complex Observable streams of actions
