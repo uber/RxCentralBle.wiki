@@ -16,7 +16,7 @@ gattOperation.execute(gattIO);
 
 RxCentralBle provides a set of Core GattOperation implementations for the basic GATT functions to read, write, register for notifications, read RSSI, and request MTU.  
 
-A special implementation called `AbstractWrite` automatically chunks a byte array for writing into chunks of MTU size and writes these in a one-by-one serial fashion.  Extend AbstractWrite to do additional actions after the right - such as listening for a notification from the peripheral that your write was handled:
+A special implementation called `AbstractWrite` automatically chunks a byte array for writing into chunks of MTU size and writes these in a one-by-one serial fashion.  Extend AbstractWrite and implement `postWrite` to do additional actions after the write completes - such as listening for a notification from the peripheral that your write was handled:
 
 ```
 public class SetProperty extends AbstractWrite<Irrelevant> {
