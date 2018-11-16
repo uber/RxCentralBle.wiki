@@ -5,10 +5,10 @@ GattOperation<T> gattOperation;
 GattIO gattIO;
 
 gattOperation
-  .result()
-  .subscribe(
-    t -> { },
-    error -> { });
+    .result()
+    .subscribe(
+        t -> { },
+        error -> { });
 
 gattOperation.execute(gattIO);
 
