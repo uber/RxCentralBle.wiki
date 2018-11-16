@@ -1,4 +1,4 @@
-[Home](Home)
+[RxCentralBle](RxCentralBle)
 
 [Bluetooth Detection](Bluetooth-Detection)
 
