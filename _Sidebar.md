@@ -6,7 +6,7 @@
 
 [Gatt Management](Gatt-Management)
 
-[Operations](Operations)
+[Gatt Operations](Gatt-Operations)
 
 [Error Handling](Error-Handling)
 
