@@ -1,9 +1,5 @@
 Home
 
-Design
-
-Reactive Contract
-
 Bluetooth Detection
 
 Connection Management
