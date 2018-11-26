@@ -33,7 +33,7 @@ public class ServiceScanMatcher implements ScanMatcher {
 }
 ```
 
-The CoreConnectionManager supplied by RxCentralBle will also use equality between ScanMatchers in the event a request to `connect()` is already underway.  If the ScanMatchers are equal, it will multicast the connection to each observer.  If they are inequal, the latest call to `connect()` will immediately emit an error.
+The CoreConnectionManager supplied by RxCentralBle will also use equality between ScanMatchers in the event a request to `connect()` is already underway.  If the ScanMatchers are equal, it will multicast the observable from the first call to `connect()`.  If they are inequal, the latest call to `connect()` will immediately emit an error.
 
 ```
 CoreConnectionManager connectionManager;
