@@ -24,7 +24,7 @@ gattIO
 Consider a protocol where every notification contains a header byte.  If this header byte is 0xFF, it indicates this notification is the final packet of a larger transmission.  The following preprocessor would aggregate bytes from these notifications and return the aggregated bytes once the terminal header is found:
 
 ```
-GattIO.Preprocessor notificationsPreprocessor =
+GattIO.Preprocessor preprocessor =
    new GattIO.Preprocessor() {
 
      private ByteArrayOutputStream buffer = new ByteArrayOutputStream();
