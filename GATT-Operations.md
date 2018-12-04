@@ -1,6 +1,6 @@
 A GattOperation has two distinct parts - the `result` stream and the `execute` method.  To execute an operation, subscribe to the result stream and then call execute.  Typically you will use the `GattManager` to handle this process and ensure communication with `GattIO` is handled in a serial fashion, but you can still use a `GattOperation` without a `GattManager`:
 
-```
+```Java
 GattOperation<T> gattOperation;
 GattIO gattIO;
 
@@ -21,7 +21,7 @@ RxCentralBle provides a set of Core GattOperation implementations for the basic 
 
 A special implementation called `AbstractWrite` automatically chunks a byte array for writing into chunks of MTU size and writes these in a one-by-one serial fashion.  Extend AbstractWrite and implement `postWrite` to do additional actions after the write completes - such as listening for a notification from the peripheral that your write was handled:
 
-```
+```Java
 public class SetProperty extends AbstractWrite<Irrelevant> {
 
   public SetProperty(UUID svc, UUID chr, byte[] data, int timeoutMs) {
