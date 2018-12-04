@@ -29,7 +29,7 @@ capabilityDetection = bluetoothDetector
 
 Dispose of your subscriptions when you wish to stop detection.  This will shut down the internal broadcast receiver.
 
-```
+```Java
 enabledDetection.dispose();
 capabilityDetection.dispose();
 ```
