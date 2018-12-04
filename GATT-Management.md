@@ -1,6 +1,6 @@
 The GattManager provides a serial FIFO queue for performing Gatt operations.  Inject a connected GattIO into your GattManager, then queue operations and subscribe to execute:
 
-``` 
+```Java 
 GattManager gattManager;
 Write write;
 Disposable queued;
@@ -19,14 +19,14 @@ queued = gattManager
 
 Dispose of your subscription to dequeue (i.e. cancel).  
 
-```       
+```Java       
 // Cancel the write operation if it hasn't begun execution.
 queued.dispose();
 ```
 
 The GattManager is thread safe, so multiple consuming threads can queue operations and they will be reliably executed in the order they are subscribed.  Operations may be retried via `retry` operations on the queued `Observable`.
 
-``` 
+```Java 
 Write write1;
 Write write2;
 Write write3;
