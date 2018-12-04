@@ -2,7 +2,7 @@ Notification Preprocessors allow you to preprocess incoming notifications before
 
 Preprocessors are set on the GattIO when registering for notifications:
 
-```
+```Java
 GattIO gattIO;
 UUID svc;
 UUID chr;
@@ -13,7 +13,7 @@ gattIO.registerNotification(svc, chr, preprocessor);
 
 Now, if you observe notifications on the characteristic, the bytes received will have run through the specified preprocessor.
 
-```
+```Java
 gattIO
   .notifications(svc)
   .subscribe(bytes -> { 
@@ -23,7 +23,7 @@ gattIO
 
 Consider a protocol where every notification contains a header byte.  If this header byte is 0xFF, it indicates this notification is the final packet of a larger transmission.  The following preprocessor would aggregate bytes from these notifications and return the aggregated bytes once the terminal header is found:
 
-```
+```Java
 GattIO.Preprocessor preprocessor =
    new GattIO.Preprocessor() {
 
