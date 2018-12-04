@@ -2,7 +2,7 @@ Scanners are used to scan for peripheral advertisements and return the advertise
 
 The ScanMatcher is used to process each advertisement that is found and check it against the supplied logic.  The following example matches any advertisement that has the specified service:
 
-```
+```Java
 public class ServiceScanMatcher implements ScanMatcher {
 
   private final UUID svc;
@@ -35,7 +35,7 @@ public class ServiceScanMatcher implements ScanMatcher {
 
 The CoreConnectionManager supplied by RxCentralBle will also use equality between ScanMatchers in the event a request to `connect()` is already underway.  If the ScanMatchers are equal, it will multicast the observable from the first call to `connect()`.  If they are inequal, the latest call to `connect()` will immediately emit an error.
 
-```
+```Java
 CoreConnectionManager connectionManager;
 
 UUID svc1 = UUID.randomUUID();
