@@ -7,7 +7,7 @@ Disposable queued;
 
 // Queue a write operaiton.
 queued = gattManager
-  .queueOperation(write))
+  .queueOperation(write)
   .subscribe(
        irrelevant -> {
          // Write was successful.
