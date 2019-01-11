@@ -12,8 +12,10 @@ public class ServiceScanMatcher implements ScanMatcher {
   }
 
   @Override
-  public boolean match(AdvertisingData advertisingData) {
-    return advertisingData.hasService(svc);
+  public ObservableTransformer<ScanData, ScanData> match() {
+    return scanDataStream -> 
+      scanDataStream
+        .filter(scanData -> advertisingData.hasService(svc));
   }
 
   @Override
