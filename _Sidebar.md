@@ -13,3 +13,5 @@
 [Scanning and ScanMatchers](Scanning-and-ScanMatchers)
 
 [Notification Preprocessors](Notification-Preprocessors)
+
+[Logging](Logging)
