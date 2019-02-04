@@ -1,4 +1,6 @@
-Logging is provided via RxCentralLogger.  Subscribe to `logs()` with your desired logging level.
+Logging is provided via RxCentralLogger.  Logging is focused on raw traffic with Android's Bluetooth LE APIs.
+
+Subscribe to `logs()` with your desired logging level.
 
 ```
 Disposable logStream = RxCentralLogger
