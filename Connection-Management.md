@@ -42,7 +42,7 @@ connectionManager
                        return Observable.just(Irrelevant.INSTANCE);
                      }
   
-                     throw Exceptions.propagate(error);
+                     return Observable.error(error);
                    }
                )
   .subscribe(
