@@ -27,7 +27,7 @@ connectionManager
 ```
 
 ### Error Handling
-Connections can be retried.  If a recoverable connection error occurs, it will be thrown as a `ConnectionError` on the `connect()` stream.  The below logic will retry the connection after each `ConnectionError`.  The entire scanning, matching, and connection process will be repeated on each retried call to `connect()`.
+Connections can be retried.  If a recoverable connection error occurs, it will be thrown as a `ConnectionError` on the `connect()` stream.  The below logic will retry the connection after each `ConnectionError`.  The entire scanning, matching, and connection process will be repeated on each retried subscription to `connect()`.
 
 ```Java
 // Connect to a peripheral.  Retry each time a there is a ConnectionError, such as a disconnection.
