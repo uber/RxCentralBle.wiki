@@ -14,7 +14,7 @@ ConnectionManager connectionManager = new CoreConnectionManager(context,
 ScanMatcher scanMatcher = new CustomScanMatcher();
 
 // Connect to a peripheral.
-connectionManager
+Disposable connection = connectionManager
   .connect(scanMatcher, DEFAULT_SCAN_TIMEOUT, DEFAULT_CONNECTION_TIMEOUT)
   .subscribe(
         gattIO -> {
@@ -24,6 +24,12 @@ connectionManager
         error -> {
           // Connection lost.
         };
+```
+
+Dispose of your connection subscription to disconnect:
+
+```Java
+connection.dispose();
 ```
 
 ### Error Handling
