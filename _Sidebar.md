@@ -4,6 +4,8 @@
 
 [Connection Management](Connection-Management)
 
+[Gatt IO](Gatt-IO)
+
 [Gatt Management](Gatt-Management)
 
 [Gatt Operations](Gatt-Operations)
