@@ -34,6 +34,15 @@ public class ServiceScanMatcher implements ScanMatcher {
   }
 }
 ```
+You can use a ScanMatcher directly against a Scanner by transforming the Scanner's scan stream:
+
+```Java
+Scanner scanner;
+UUID svc = UUID.randomUUID();
+
+ServiceScanMatcher svcMatcher = new ServiceScanMatcher(svc);
+scanner.scan().compose(svcMatcher.match());
+```
 
 The CoreConnectionManager supplied by RxCentralBle will also use equality between ScanMatchers in the event a request to `connect()` is already underway.  If the ScanMatchers are equal, it will multicast the observable from the first call to `connect()`.  If they are inequal, the latest call to `connect()` will immediately emit an error.
 
