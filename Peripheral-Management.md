@@ -1,12 +1,12 @@
-The GattManager provides a serial FIFO queue for performing Gatt operations.  Inject a connected GattIO into your GattManager, then queue operations and subscribe to execute:
+The PeripheralManager provides a serial FIFO queue for performing Peripheral Operations.  Inject a connected Peripheral into your PeripheralManager, then queue operations and subscribe to execute:
 
 ```Java 
-GattManager gattManager;
+PeripheralManager peripheralManager;
 Write write;
 Disposable queued;
 
 // Queue a write operaiton.
-queued = gattManager
+queued = peripheralManager
   .queueOperation(write)
   .subscribe(
        irrelevant -> {
@@ -24,7 +24,7 @@ Dispose of your subscription to dequeue (i.e. cancel).
 queued.dispose();
 ```
 
-The GattManager is thread safe, so multiple consuming threads can queue operations and they will be reliably executed in the order they are subscribed.  Operations may be retried via `retry` operations on the queued `Observable`.
+The PeripheralManager is thread safe, so multiple consuming threads can queue operations and they will be reliably executed in the order they are subscribed.  Operations may be retried via `retry` operations on the queued `Observable`.
 
 ```Java 
 Write write1;
@@ -32,16 +32,16 @@ Write write2;
 Write write3;
 
 // Each time the GattManager reports that it is connected, write some data to the peripheral.
-gattManager
+peripheralManager
   .connected()
   .distinctUntilChanged()
   .filter(connected -> connected)
-  .switchMapSingle(connected -> gattManager.queueOperation(write1))
+  .switchMapSingle(connected -> peripheralManager.queueOperation(write1))
   .switchMapSingle(
        irrelevant ->
            // Retry individual operations...
-           gattManager.queueOperation(write2).retry(2))
-  .switchMapSingle(irrelevant -> gattManager.queueOperation(write3))
+           peripheralManager.queueOperation(write2).retry(2))
+  .switchMapSingle(irrelevant -> peripheralManager.queueOperation(write3))
   .retry(2) // ...or retry an entire stream.
   .subscribe(
        irrelevant -> {
