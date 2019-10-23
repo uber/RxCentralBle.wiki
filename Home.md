@@ -24,10 +24,12 @@ There is a series of common procedures that any central device (i.e. mobile devi
   - _GATT Operations_ - the central must be able to issue operations to the peripheral
   - _GATT Callbacks_ - the central must handle results of GATT operations and handle peripheral-initiated notifications 
     
-#### RxCentralBle boils this down to three logical objects:
+#### RxCentralBle boils this down to four logical objects:
   - BluetoothDetector
     - Bluetooth State Detection
+  - Scanner
+    - Scanning, Discovery
   - ConnectionManager
-    - Scanning, Discovery, Connection Request, Connection Callbacks
+    - Connection Request, Connection Callbacks
   - PeripheralManager
     - GATT Operations, GATT Callbacks
