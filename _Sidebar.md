@@ -4,11 +4,11 @@
 
 [Connection Management](Connection-Management)
 
-[Peripheral](Gatt-IO)
+[Peripheral](Peripheral)
 
-[Peripheral Management](Gatt-Management)
+[Peripheral Management](Peripheral-Management)
 
-[Peripheral Operations](Gatt-Operations)
+[Peripheral Operations](Peripheral-Operations)
 
 [Error Handling](Error-Handling)
 
