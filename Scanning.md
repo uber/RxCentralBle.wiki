@@ -21,3 +21,38 @@ scan1.dispose();
 // The scanner releases scanning resources once all scanning is disposed.
 scan2.dispose();
 ```
+
+```Java
+Scanner scanner = new CoreScannerFactory.produce();
+Disposable scan1;
+
+// Stopping and starting scanning in a rapid cycle is automatically throttled.
+scan1 = scanner
+   .scan()
+   .subscribe(scanData -> {});
+
+scan1.dispose();
+
+scan1 = scanner
+   .scan()
+   .subscribe(scanData -> {});
+
+scan1.dispose();
+
+scan1 = scanner
+   .scan()
+   .subscribe(scanData -> {});
+
+scan1.dispose();
+
+scan1 = scanner
+   .scan()
+   .subscribe(scanData -> {});
+
+scan1.dispose();
+
+// This scan operation may take several seconds to trigger since rapid cycling is throttled.
+scan1 = scanner
+   .scan()
+   .subscribe(scanData -> {});
+```
