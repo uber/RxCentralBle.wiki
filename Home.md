@@ -12,7 +12,7 @@ RxCentralBle provides a fully reactive interface built using RxJava2.  Underneat
 Every action in RxCentralBle is triggered when you observe that action.  To cancel an ongoing or queued action, dispose of your subscription.  This is the core principal of RxCentralBle.  This allows you to construct complex Observable streams of actions, relying on the internal subscription mechanisms of RxJava as you switch, retry, and ultimately capture results of operations taken on your peripheral.
 
 ## Design
-![RxCentralBle Design](https://s3.amazonaws.com/uber-static/firefly/RxCentralBle.png "RxCentralBle Design")
+![RxCentralBle Design](https://d183q68ssszldn.cloudfront.net/RxCentralBle+Interface+Diagram.png "RxCentralBle Design")
 
 There is a series of common procedures that any central device (i.e. mobile device) must perform to successfully connect to and communicate with a peripheral:
 
