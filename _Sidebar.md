@@ -2,6 +2,8 @@
 
 [Bluetooth Detection](Bluetooth-Detection)
 
+[Scanning](Scanning)
+
 [Connection Management](Connection-Management)
 
 [Peripheral](Peripheral)
