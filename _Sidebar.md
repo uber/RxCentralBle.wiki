@@ -14,7 +14,7 @@
 
 [Error Handling](Error-Handling)
 
-[Scanning and ScanMatchers](Scanning-and-ScanMatchers)
+[ScanMatchers](Scanning-and-ScanMatchers)
 
 [Notification Preprocessors](Notification-Preprocessors)
 
